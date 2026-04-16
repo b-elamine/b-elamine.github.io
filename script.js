@@ -1,12 +1,9 @@
-/* ── THEME TOGGLE ── */
 const root = document.documentElement;
 const btn  = document.getElementById('theme-toggle');
 const label = document.getElementById('toggle-label');
 
-// Determine initial state: saved preference, or fall back to system
 const saved = localStorage.getItem('theme');
-const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-let isDark = saved === 'light' || (!saved && prefersDark);
+let isDark = saved === 'dark' 
 
 function applyTheme(dark) {
   root.classList.toggle('dark', dark);
@@ -15,7 +12,7 @@ function applyTheme(dark) {
   localStorage.setItem('theme', dark ? 'dark' : 'light');
 }
 
-// Apply on load (no flash)
+// Apply on load 
 applyTheme(isDark);
 
 btn.addEventListener('click', () => {
@@ -23,7 +20,6 @@ btn.addEventListener('click', () => {
   applyTheme(isDark);
 });
 
-/* ── NAV ACTIVE HIGHLIGHT ── */
 const navLinks = document.querySelectorAll('nav a');
 
 const observer = new IntersectionObserver(entries => {
