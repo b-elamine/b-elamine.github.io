@@ -6,7 +6,7 @@ const label = document.getElementById('toggle-label');
 // Determine initial state: saved preference, or fall back to system
 const saved = localStorage.getItem('theme');
 const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
-let isDark = saved === 'dark' || (!saved && prefersDark);
+let isDark = saved === 'light' || (!saved && prefersDark);
 
 function applyTheme(dark) {
   root.classList.toggle('dark', dark);
