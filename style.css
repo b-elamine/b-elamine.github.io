@@ -212,8 +212,22 @@ footer{border-top:1px solid var(--border);padding:22px 32px;text-align:center;fo
 
 /* ── RESPONSIVE ── */
 @media(max-width:660px){
-  .hero{grid-template-columns:1fr;gap:28px;padding:48px 20px 40px}
-  .avatar{width:100px;height:100px;font-size:2.2rem}
+  .hero {
+    grid-template-columns: 1fr;
+    gap: 28px;
+    padding: 48px 20px 40px;
+    justify-items: center; /* ← centers the avatar block in the column */
+  }
+
+  .avatar-wrap {
+    width: fit-content; /* ← badge centers relative to avatar, not full width */
+  }
+
+  .avatar {
+    width: 100px;
+    height: 100px;
+    font-size: 2.2rem;
+  }
   main,footer{padding-left:20px;padding-right:20px}
   nav{padding:0 20px}
   .about-grid,.contact-grid{grid-template-columns:1fr}
